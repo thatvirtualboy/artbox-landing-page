@@ -20,7 +20,13 @@ Push to `master` to publish. Keep `CNAME` set to `artbox.app`. GitHub Pages buil
 - Free download, optional Artbox+, family sharing requirements, and device support checked against the public App Store listing and the app's FAQ.
 - `/terms/` directs to Apple's standard EULA, as linked from the app.
 
-The page includes a direct App Store link, Apple Smart App Banner, canonical URL, basic social metadata, structured app data, sitemap, responsive styles, native FAQ disclosures, keyboard focus indicators, and reduced-motion support. No tracking or analytics service is added.
+The page includes a direct App Store link, Apple Smart App Banner, canonical URL, Open Graph and Twitter/X large-image card metadata, structured app data, sitemap, responsive styles, native FAQ disclosures, keyboard focus indicators, and reduced-motion support. No tracking or analytics service is added.
+
+## Social preview
+
+`assets/site/artbox-social-v1.png` is the 1200 × 630 sharing image. It uses the published app icon, real gallery screenshot, and the slogan “For the art you can’t part with.” The image URL, dimensions, and accessible description are declared in `index.html` for Open Graph and Twitter/X cards.
+
+To regenerate the card on macOS, run `swift design/render-social-card.swift` from the website root. This uses AppKit to render an offscreen bitmap with the system rounded font; it requires no browser or third-party libraries. The `design` folder is excluded from the published site. Inspect the PNG after editing. When changing a published card, give the image a new versioned filename and update both image URLs in `index.html`, since sharing platforms cache images and page metadata.
 
 ## Privacy policy
 

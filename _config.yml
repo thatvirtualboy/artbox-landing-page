@@ -135,6 +135,7 @@ exclude:
   - LICENSE
   - README.md
   - CNAME
+  - design
 
 collections:
   pages:
