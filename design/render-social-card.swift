@@ -44,33 +44,6 @@ func image(_ path: String, in rect: NSRect) {
 color(0x6545e8).setFill()
 NSRect(x: 0, y: 0, width: width, height: height).fill()
 
-// Soft arch behind the actual app screenshot.
-NSGraphicsContext.saveGraphicsState()
-let backdropTransform = AffineTransform(
-    translationByX: 961, byY: 315
-)
-(backdropTransform as NSAffineTransform).concat()
-let backdropRotation = NSAffineTransform()
-backdropRotation.rotate(byDegrees: 6)
-backdropRotation.concat()
-let arch = NSBezierPath()
-arch.move(to: NSPoint(x: -210, y: -32))
-arch.curve(to: NSPoint(x: 210, y: -32),
-           controlPoint1: NSPoint(x: -210, y: -312),
-           controlPoint2: NSPoint(x: 210, y: -312))
-arch.line(to: NSPoint(x: 210, y: 180))
-arch.curve(to: NSPoint(x: 148, y: 242),
-           controlPoint1: NSPoint(x: 210, y: 215),
-           controlPoint2: NSPoint(x: 183, y: 242))
-arch.line(to: NSPoint(x: -148, y: 242))
-arch.curve(to: NSPoint(x: -210, y: 180),
-           controlPoint1: NSPoint(x: -183, y: 242),
-           controlPoint2: NSPoint(x: -210, y: 215))
-arch.close()
-color(0x8064f0).setFill()
-arch.fill()
-NSGraphicsContext.restoreGraphicsState()
-
 NSGraphicsContext.saveGraphicsState()
 NSBezierPath(roundedRect: NSRect(x: 68, y: 54, width: 58, height: 58),
              xRadius: 15, yRadius: 15).addClip()
@@ -78,27 +51,40 @@ image("assets/site/icon.png", in: NSRect(x: 68, y: 54, width: 58, height: 58))
 NSGraphicsContext.restoreGraphicsState()
 text("artbox", x: 141, y: 59, size: 37, weight: .heavy, tracking: -1.7)
 
-text("For the art", x: 68, y: 164, size: 78, weight: .heavy, tracking: -3.5)
-text("you can’t", x: 68, y: 247, size: 78, weight: .heavy, tracking: -3.5)
-text("part with.", x: 68, y: 330, size: 78, weight: .heavy, tracking: -3.5)
-text("A home for your family’s creativity.", x: 70, y: 449, size: 24,
-     foreground: color(0xf0ecff))
-text("artbox.app", x: 70, y: 553, size: 23, weight: .semibold, tracking: -0.4)
 
-NSGraphicsContext.saveGraphicsState()
-let phoneTransform = NSAffineTransform()
-phoneTransform.translateX(by: 977.5, yBy: 313)
-phoneTransform.rotate(byDegrees: 7)
-phoneTransform.concat()
-let shadow = NSShadow()
-shadow.shadowColor = color(0x22105b).withAlphaComponent(0.22)
-shadow.shadowOffset = NSSize(width: 0, height: -15)
-shadow.shadowBlurRadius = 21
-shadow.set()
-image("assets/site/gallery.webp", in: NSRect(x: -157.5, y: -280, width: 315, height: 560))
-NSGraphicsContext.restoreGraphicsState()
+text("For the art", x: 65, y: 175, size: 88, weight: .heavy, tracking: -1)
+text("you can’t", x: 65, y: 269, size: 88, weight: .heavy, tracking: -1)
+text("part with.", x: 65, y: 363, size: 88, weight: .heavy, tracking: -1)
+text("artbox.app", x: 70, y: 538, size: 28, weight: .semibold)
+
+func printDrawing(age: Int, x: CGFloat, y: CGFloat, angle: CGFloat) {
+    NSGraphicsContext.saveGraphicsState()
+    let position = NSAffineTransform()
+    position.translateX(by: x, yBy: y)
+    position.rotate(byDegrees: angle)
+    position.scale(by: 0.93)
+    position.concat()
+    let shadow = NSShadow()
+    shadow.shadowColor = color(0x22105b).withAlphaComponent(0.28)
+    shadow.shadowOffset = NSSize(width: 0, height: -12)
+    shadow.shadowBlurRadius = 20
+    shadow.set()
+    NSColor.white.setFill()
+    NSBezierPath(roundedRect: NSRect(x: -163, y: -187, width: 326, height: 374),
+                 xRadius: 5, yRadius: 5).fill()
+    NSShadow().set()
+    image("assets/site/marmalade-\(age).webp", in: NSRect(x: -150, y: -174, width: 300, height: 300))
+    let pen = NSFont(name: "BradleyHandITCTT-Bold", size: 31) ?? .systemFont(ofSize: 30)
+    let label = NSAttributedString(string: "Mia, age \(age)", attributes: [.font: pen, .foregroundColor: color(0x211e30)])
+    label.draw(at: NSPoint(x: -label.size().width / 2, y: 136))
+    NSGraphicsContext.restoreGraphicsState()
+}
+
+printDrawing(age: 3, x: 681, y: 263, angle: -8)
+printDrawing(age: 9, x: 974, y: 360, angle: 7)
+image("assets/site/star.webp", in: NSRect(x: 952, y: 48, width: 118, height: 112))
 
 NSGraphicsContext.restoreGraphicsState()
-let output = URL(fileURLWithPath: "assets/site/artbox-social-v1.png")
+let output = URL(fileURLWithPath: "assets/site/artbox-social-v2.png")
 try bitmap.representation(using: .png, properties: [:])!.write(to: output)
 print("Rendered \(width) × \(height) social card: \(output.path)")
